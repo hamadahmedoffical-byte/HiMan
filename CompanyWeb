@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Man Telecom Inc — Wholesale VoIP Solutions Worldwide</title>
+    <meta name="description" content="Hi Man Telecom Inc delivers high-quality wholesale VoIP routing, global voice termination, and SIP interconnection solutions to carriers and telecom businesses worldwide.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#3b82f6',
+                            'blue-light': '#60a5fa',
+                            'blue-dark': '#2563eb',
+                            gold: '#d4a853',
+                            'gold-light': '#e2be6f',
+                            'gold-dark': '#b8923f',
+                        },
+                        surface: {
+                            '0': '#000000',
+                            '50': '#050505',
+                            '100': '#0a0a0a',
+                            '200': '#111111',
+                            '300': '#1a1a1a',
+                            '400': '#222222',
+                            '500': '#2a2a2a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection { background: rgba(59,130,246,0.3); color: #fff; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        @keyframes grid-drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        .animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(59,130,246,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .grid-bg-animated {
+            background-image:
+                linear-gradient(rgba(59,130,246,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.07) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: grid-drift 20s linear infinite;
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 40px rgba(59,130,246,0.07), 0 0 80px rgba(59,130,246,0.03);
+        }
+        .gold-line {
+            background: linear-gradient(90deg, transparent, #d4a853, transparent);
+        }
+        .blue-line {
+            background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+        }
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #e2be6f, #d4a853);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        .toast {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-surface-0 text-white font-sans antialiased">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[100] bg-surface-300 border border-brand-blue/30 rounded-xl px-6 py-4 shadow-2xl flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+        </div>
+        <span id="toast-message" class="text-sm text-gray-200">Message sent successfully</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group" data-nav="home">
+                    <div class="w-9 h-9 rounded-lg bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center group-hover:bg-brand-blue/20 transition-colors">
+                        <i data-lucide="radio" class="w-4.5 h-4.5 text-brand-blue"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-semibold tracking-tight text-white leading-none">Hi Man Telecom</span>
+                        <span class="text-[10px] font-medium text-gray-500 tracking-widest uppercase leading-none mt-0.5">Inc</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#home" data-nav="home" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Home</a>
+                    <a href="#services" data-nav="services" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Services</a>
+                    <a href="#services-page" data-nav="services-page" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Solutions</a>
+                    <a href="#contact-page" data-nav="contact-page" class="nav-link px-4 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Contact</a>
+                </div>
+
+                <!-- CTA + Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact-section" class="hidden md:inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors">
+                        Get Started
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors">
+                        <i data-lucide="menu" class="w-4 h-4 text-gray-300" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-white/5">
+            <div class="px-6 py-4 space-y-1 bg-surface-100/95 backdrop-blur-xl">
+                <a href="#home" data-nav="home" class="mobile-nav-link block px-4 py-3 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Home</a>
+                <a href="#services" data-nav="services" class="mobile-nav-link block px-4 py-3 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Services</a>
+                <a href="#services-page" data-nav="services-page" class="mobile-nav-link block px-4 py-3 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Solutions</a>
+                <a href="#contact-page" data-nav="contact-page" class="mobile-nav-link block px-4 py-3 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition-all">Contact</a>
+                <div class="pt-3">
+                    <a href="#contact-section" class="block text-center bg-brand-blue hover:bg-brand-blue-dark text-white text-sm font-medium px-5 py-3 rounded-lg transition-colors">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HOME PAGE ===================== -->
+    <div id="page-home" class="page-section active">
+
+        <!-- Hero -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden grid-bg">
+            <!-- Background Effects -->
+            <div class="absolute inset-0">
+                <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[120px] animate-pulse-slow"></div>
+                <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-brand-gold/3 rounded-full blur-[100px] animate-pulse-slow delay-200"></div>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-surface-0 via-transparent to-surface-0"></div>
+
+            <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+                <!-- Badge -->
+                <div class="animate-fade-up opacity-0 inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-8">
+                    <div class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+                    <span class="text-xs font-medium text-gray-400 tracking-wide">Wholesale VoIP Carrier</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="animate-fade-up opacity-0 delay-100 text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.08] mb-6">
+                    Reliable Wholesale VoIP<br>
+                    <span class="text-gradient-blue">Solutions Worldwide</span>
+                </h1>
+
+                <!-- Subtext -->
+                <p class="animate-fade-up opacity-0 delay-200 text-base md:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Hi Man Telecom Inc delivers high-quality voice routes with optimized performance, competitive pricing, and global connectivity.
+                </p>
+
+                <!-- CTAs -->
+                <div class="animate-fade-up opacity-0 delay-300 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-medium px-8 py-3.5 rounded-lg transition-colors text-sm">
+                        <i data-lucide="cable" class="w-4 h-4"></i>
+                        Request Interconnection
+                    </a>
+                    <a href="#contact-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium px-8 py-3.5 rounded-lg transition-all text-sm">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                        Start Testing
+                    </a>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="animate-fade-up opacity-0 delay-400 mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto">
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-semibold text-white">A-Z</div>
+                        <div class="text-xs text-gray-500 mt-1">Destinations</div>
+                    </div>
+                    <div class="text-center border-x border-white/5">
+                        <div class="text-2xl md:text-3xl font-semibold text-white">99.9%</div>
+                        <div class="text-xs text-gray-500 mt-1">Uptime</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-semibold text-white">24/7</div>
+                        <div class="text-xs text-gray-500 mt-1">Support</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                <i data-lucide="chevron-down" class="w-5 h-5 text-gray-600"></i>
+            </div>
+        </section>
+
+        <!-- About Us -->
+        <section class="relative py-24 md:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <!-- Left -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                                <i data-lucide="building-2" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-brand-blue tracking-widest uppercase">About Us</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 leading-tight">
+                            Your Trusted Partner in<br><span class="text-gradient-blue">Voice Interconnection</span>
+                        </h2>
+                        <div class="h-px gold-line w-16 mb-6"></div>
+                        <p class="text-gray-400 leading-relaxed mb-4">
+                            Hi Man Telecom Inc specializes in wholesale VoIP interconnection and routing, serving carriers, call centers, and telecom businesses across global markets. Our infrastructure is built for stability, scalability, and consistent call quality.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed mb-4">
+                            We focus on building long-term partnerships rather than transactional relationships. Every route we provision, every interconnection we establish, is backed by rigorous testing and ongoing performance monitoring.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Working with a growing network of global carriers and telecom partners, we provide direct and optimized voice termination that meets the demanding requirements of modern wholesale traffic.
+                        </p>
+                    </div>
+                    <!-- Right - Visual -->
+                    <div class="relative">
+                        <div class="grid-bg-animated rounded-2xl border border-white/5 bg-surface-100 p-8 md:p-10">
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="globe" class="w-5 h-5 text-brand-blue"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white mb-1">Global Reach</h4>
+                                        <p class="text-sm text-gray-500 leading-relaxed">Interconnected with carriers across multiple continents for diverse routing options.</p>
+                                    </div>
+                                </div>
+                                <div class="h-px bg-white/5"></div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="handshake" class="w-5 h-5 text-brand-gold"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white mb-1">Partnership-Driven</h4>
+                                        <p class="text-sm text-gray-500 leading-relaxed">We prioritize sustainable, long-term business relationships over short-term gains.</p>
+                                    </div>
+                                </div>
+                                <div class="h-px bg-white/5"></div>
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="shield-check" class="w-5 h-5 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-white mb-1">Carrier-Grade Quality</h4>
+                                        <p class="text-sm text-gray-500 leading-relaxed">Enterprise-grade infrastructure with redundant systems and continuous monitoring.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative -->
+                        <div class="absolute -top-3 -right-3 w-24 h-24 bg-brand-blue/5 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-3 -left-3 w-20 h-20 bg-brand-gold/5 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="relative py-24 md:py-32">
+            <div class="absolute inset-0 grid-bg opacity-50"></div>
+            <div class="relative max-w-7xl mx-auto px-6">
+                <!-- Header -->
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <div class="flex items-center justify-center gap-3 mb-6">
+                        <div class="h-px bg-white/10 w-8"></div>
+                        <span class="text-xs font-semibold text-brand-blue tracking-widest uppercase">Our Services</span>
+                        <div class="h-px bg-white/10 w-8"></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+                        Wholesale Voice <span class="text-gradient-blue">Solutions</span>
+                    </h2>
+                    <p class="text-gray-500 leading-relaxed">Comprehensive VoIP services designed for carriers, VoIP providers, and telecom businesses with demanding quality requirements.</p>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Card 1 -->
+                    <div class="group bg-surface-100 border border-white/5 rounded-2xl p-6 hover:border-brand-blue/20 transition-all duration-300 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="route" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white mb-3">Wholesale VoIP Routing</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                Premium and standard routes
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                CLI supported routes
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                Optimized ASR, ACD, low PDD
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group bg-surface-100 border border-white/5 rounded-2xl p-6 hover:border-brand-blue/20 transition-all duration-300 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="globe-2" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white mb-3">Global Voice Termination</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                A-Z destination coverage
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                Reliable and stable routing
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                Scalable capacity
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-surface-100 border border-white/5 rounded-2xl p-6 hover:border-brand-blue/20 transition-all duration-300 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="cable" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-white mb-3">VoIP Interconnection</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                SIP-based interconnections
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                Fast setup and testing
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-500">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-brand-blue/60 mt-0.5 flex-shrink-0"></i>
+                                IP-to-ip direct connectivity
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 4 - Coming Soon -->
+                    <div class="group bg-surface-100 border border-white/5 rounded-2xl p-6 relative overflow-hidden opacity-70">
+                        <div class="absolute top-4 right-4">
+                            <span class="text-[10px] font-semibold tracking-widest uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-2.5 py-1 rounded-full">Coming Soon</span>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-5">
+                            <i data-lucide="phone-forwarded" class="w-5 h-5 text-gray-500"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-gray-400 mb-3">DID Services</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start gap-2 text-sm text-gray-600">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gray-600 mt-0.5 flex-shrink-0"></i>
+                                Virtual numbers worldwide
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-600">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gray-600 mt-0.5 flex-shrink-0"></i>
+                                Inbound and outbound capabilities
+                            </li>
+                            <li class="flex items-start gap-2 text-sm text-gray-600">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-gray-600 mt-0.5 flex-shrink-0"></i>
+                                SIP forwarding support
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="relative py-24 md:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-start">
+                    <!-- Left -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 rounded-lg bg-brand-gold/10 flex items-center justify-center">
+                                <i data-lucide="award" class="w-4 h-4 text-brand-gold"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Why Choose Us</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 leading-tight">
+                            Built for carriers who<br>demand <span class="text-gradient-gold">reliability</span>
+                        </h2>
+                        <div class="h-px blue-line w-16 mb-6"></div>
+                        <p class="text-gray-400 leading-relaxed">
+                            In wholesale VoIP, consistency is everything. We focus on delivering stable, high-quality routes with transparent pricing and responsive support — the fundamentals that matter for your business operations.
+                        </p>
+                    </div>
+                    <!-- Right -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-surface-100 border border-white/5 hover:border-white/10 transition-colors">
+                            <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="signal-high" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">High-Quality Routes</h4>
+                                <p class="text-sm text-gray-500">Continuously monitored routes with optimized ASR and ACD performance metrics.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-surface-100 border border-white/5 hover:border-white/10 transition-colors">
+                            <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="tags" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Competitive Pricing</h4>
+                                <p class="text-sm text-gray-500">Market-aligned rates with volume-based flexibility for long-term partners.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-surface-100 border border-white/5 hover:border-white/10 transition-colors">
+                            <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="zap" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Fast Interconnection Setup</h4>
+                                <p class="text-sm text-gray-500">Streamlined onboarding process with same-day testing capabilities.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-surface-100 border border-white/5 hover:border-white/10 transition-colors">
+                            <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="headphones" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">24/7 Support</h4>
+                                <p class="text-sm text-gray-500">Dedicated NOC team available around the clock for escalations and routing adjustments.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-surface-100 border border-white/5 hover:border-white/10 transition-colors">
+                            <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="settings-2" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white mb-1">Flexible Routing Solutions</h4>
+                                <p class="text-sm text-gray-500">Custom routing configurations, LCR support, and failover strategies tailored to your needs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Highlights -->
+        <section class="relative py-24 md:py-32 overflow-hidden">
+            <div class="absolute inset-0 grid-bg opacity-30"></div>
+            <div class="relative max-w-7xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <div class="flex items-center justify-center gap-3 mb-6">
+                        <div class="h-px bg-white/10 w-8"></div>
+                        <span class="text-xs font-semibold text-brand-blue tracking-widest uppercase">Technical Specs</span>
+                        <div class="h-px bg-white/10 w-8"></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">
+                        Infrastructure <span class="text-gradient-blue">Capabilities</span>
+                    </h2>
+                    <p class="text-gray-500 leading-relaxed">Our platform is engineered for the demanding requirements of wholesale voice traffic at scale.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="text-center p-6 rounded-2xl bg-surface-100 border border-white/5">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="network" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white mb-2">SIP Interconnection</h4>
+                        <p class="text-xs text-gray-500">IP-to-IP direct connectivity with standard SIP signaling</p>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl bg-surface-100 border border-white/5">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="audio-waveform" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white mb-2">Codec Support</h4>
+                        <p class="text-xs text-gray-500">G.711 (alaw/ulaw) and G.729 codec support</p>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl bg-surface-100 border border-white/5">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="activity" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white mb-2">Real-Time Routing</h4>
+                        <p class="text-xs text-gray-500">Dynamic routing with real-time quality monitoring</p>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl bg-surface-100 border border-white/5">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="lock" class="w-5 h-5 text-brand-blue"></i>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white mb-2">Secure Infrastructure</h4>
+                        <p class="text-xs text-gray-500">Redundant systems with enterprise-grade security</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interconnection CTA -->
+        <section class="relative py-24 md:py-32">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="relative rounded-3xl overflow-hidden">
+                    <!-- BG -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-blue/10 via-surface-200 to-surface-100 grid-bg"></div>
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-brand-blue/10 rounded-full blur-[100px]"></div>
+                    <div class="absolute bottom-0 left-0 w-60 h-60 bg-brand-gold/5 rounded-full blur-[80px]"></div>
+
+                    <div class="relative border border-white/5 rounded-3xl p-10 md:p-16 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center mx-auto mb-8">
+                            <i data-lucide="plug-zap" class="w-6 h-6 text-brand-blue"></i>
+                        </div>
+                        <h2 class="text-2xl md:text-4xl font-semibold tracking-tight mb-4">
+                            Looking to exchange traffic<br>or test new routes?
+                        </h2>
+                        <p class="text-gray-400 max-w-lg mx-auto mb-8 leading-relaxed">
+                            We're open to new interconnection partnerships. Get in touch with your technical details and we'll set up testing promptly.
+                        </p>
+                        <a href="#contact-section" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-medium px-8 py-3.5 rounded-lg transition-colors text-sm">
+                            Request Interconnection
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="relative py-24 md:py-32">
+            <div class="absolute inset-0 grid-bg opacity-30"></div>
+            <div class="relative max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16">
+                    <!-- Left -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-8 h-8 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                                <i data-lucide="mail" class="w-4 h-4 text-brand-blue"></i>
+                            </div>
+                            <span class="text-xs font-semibold text-brand-blue tracking-widest uppercase">Contact Us</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-6 leading-tight">
+                            Let's Start a <span class="text-gradient-blue">Conversation</span>
+                        </h2>
+                        <div class="h-px gold-line w-16 mb-6"></div>
+                        <p class="text-gray-400 leading-relaxed mb-8">
+                            Whether you're looking to interconnect, test routes, or discuss partnership opportunities, our team is ready to assist.
+                        </p>
+
+                        <div class="space-y-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="mail" class="w-4 h-4 text-gray-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 mb-0.5">Email</p>
+                                    <a href="mailto:sales.himan@gmail.com" class="text-sm text-white hover:text-brand-blue transition-colors">sales.himan@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="clock" class="w-4 h-4 text-gray-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 mb-0.5">Support Hours</p>
+                                    <p class="text-sm text-white">24/7 — Always Available</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right - Form -->
+                    <div>
+                        <form id="contact-form-home" class="bg-surface-100 border border-white/5 rounded-2xl p-6 md:p-8 space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Company Name</label>
+                                    <input type="text" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="Your company">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Contact Name</label>
+                                    <input type="text" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="Full name">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Email Address</label>
+                                <input type="email" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="email@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Inquiry Type</label>
+                                <select required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors appearance-none">
+                                    <option value="" disabled selected>Select inquiry type</option>
+                                    <option value="interconnection">VoIP Interconnection</option>
+                                    <option value="routing">Wholesale Routing</option>
+                                    <option value="testing">Route Testing</option>
+                                    <option value="partnership">Partnership Inquiry</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Message</label>
+                                <textarea rows="4" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors resize-none" placeholder="Tell us about your requirements, traffic volumes, target destinations..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blue-dark text-white font-medium py-3.5 rounded-lg transition-colors text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Send Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== SERVICES PAGE ===================== -->
+    <div id="page-services-page" class="page-section">
+        <section class="pt-28 pb-24 md:pt-36 md:pb-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Header -->
+                <div class="max-w-3xl mb-20">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-4 h-4 text-brand-blue"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-brand-blue tracking-widest uppercase">Solutions</span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6 leading-tight">
+                        Voice Infrastructure<br><span class="text-gradient-blue">Built for Scale</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        Our services are designed to meet the rigorous demands of wholesale voice carriers, providing the reliability and performance your traffic requires.
+                    </p>
+                </div>
+
+                <!-- Service 1: Wholesale VoIP Routing -->
+                <div class="mb-24">
+                    <div class="grid md:grid-cols-2 gap-12 items-start">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center">
+                                    <i data-lucide="route" class="w-5 h-5 text-brand-blue"></i>
+                                </div>
+                                <h2 class="text-2xl font-semibold tracking-tight">Wholesale VoIP Routing</h2>
+                            </div>
+                            <div class="h-px blue-line w-12 mb-6"></div>
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                Our core service delivers wholesale voice routing with a focus on quality consistency. We maintain both premium and standard route tiers, allowing partners to select the right balance between cost and performance for their specific use cases.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                All routes are continuously monitored for key performance indicators including ASR (Answer Seizure Ratio), ACD (Average Call Duration), and PDD (Post Dial Delay). Routes that fall below our thresholds are automatically flagged for review or replacement.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed">
+                                CLI-supported routes are available for destinations where caller ID preservation is required, with full transparency on route characteristics provided before traffic commencement.
+                            </p>
+                        </div>
+                        <div class="bg-surface-100 border border-white/5 rounded-2xl p-8">
+                            <h4 class="text-sm font-semibold text-white mb-5">Route Specifications</h4>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-sm text-gray-500">Route Tiers</span>
+                                    <span class="text-sm text-white font-medium">Premium / Standard</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-sm text-gray-500">CLI Support</span>
+                                    <span class="text-sm text-white font-medium">Available</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-sm text-gray-500">Target ASR</span>
+                                    <span class="text-sm text-white font-medium">60%+ (Premium)</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-sm text-gray-500">Target ACD</span>
+                                    <span class="text-sm text-white font-medium">4min+ (Premium)</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3 border-b border-white/5">
+                                    <span class="text-sm text-gray-500">PDD Target</span>
+                                    <span class="text-sm text-white font-medium">&lt; 3 seconds</span>
+                                </div>
+                                <div class="flex justify-between items-center py-3">
+                                    <span class="text-sm text-gray-500">Billing</span>
+                                    <span class="text-sm text-white font-medium">Per-minute / 6+1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: Global Voice Termination -->
+                <div class="mb-24">
+                    <div class="grid md:grid-cols-2 gap-12 items-start">
+                        <div class="md:order-2">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center">
+                                    <i data-lucide="globe-2" class="w-5 h-5 text-brand-blue"></i>
+                                </div>
+                                <h2 class="text-2xl font-semibold tracking-tight">Global Voice Termination</h2>
+                            </div>
+                            <div class="h-px blue-line w-12 mb-6"></div>
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                We provide A-Z voice termination with coverage across major and secondary destinations worldwide. Our routing table is continuously expanded based on partner demand and quality requirements.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                Termination capacity is designed to scale with partner needs. Whether you're sending hundreds of minutes or hundreds of thousands, our infrastructure accommodates growth without service degradation.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed">
+                                Each destination is rated individually with transparent pricing, and rate decks are made available to partners before interconnection begins. We believe in clear, upfront pricing — no hidden fees or surprise adjustments.
+                            </p>
+                        </div>
+                        <div class="md:order-1 bg-surface-100 border border-white/5 rounded-2xl p-8">
+                            <h4 class="text-sm font-semibold text-white mb-5">Coverage Highlights</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3 h-3 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium">Tier 1 Destinations</p>
+                                        <p class="text-xs text-gray-500">North America, Western Europe, major Asian markets</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3 h-3 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium">Tier 2 Destinations</p>
+                                        <p class="text-xs text-gray-500">Eastern Europe, Latin America, MENA region</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3 h-3 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium">Tier 3 Destinations</p>
+                                        <p class="text-xs text-gray-500">Africa, South Asia, emerging markets</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3 h-3 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium">Mobile & Fixed-Line</p>
+                                        <p class="text-xs text-gray-500">Both mobile and fixed-line termination available</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-6 h-6 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <i data-lucide="check" class="w-3 h-3 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium">Scalable Capacity</p>
+                                        <p class="text-xs text-gray-500">Elastic capacity that grows with your traffic</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: VoIP Interconnection -->
+                <div class="mb-24">
+                    <div class="grid md:grid-cols-2 gap-12 items-start">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center">
+                                    <i data-lucide="cable" class="w-5 h-5 text-brand-blue"></i>
+                                </div>
+                                <h2 class="text-2xl font-semibold tracking-tight">VoIP Interconnection</h2>
+                            </div>
+                            <div class="h-px blue-line w-12 mb-6"></div>
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                Our SIP-based interconnection service provides direct IP-to-IP connectivity for bilateral and unilateral traffic exchange. The setup process is designed to be fast and straightforward — we understand that in wholesale telecom, time matters.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed mb-6">
+                                We support standard SIP signaling with common codec configurations (G.711 A-law/U-law, G.729), making compatibility with your existing infrastructure straightforward. Technical details are coordinated directly between your engineering team and ours.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed">
+                                Testing typically begins within 24 hours of technical details exchange. We provide test numbers across multiple destinations so you can evaluate quality before committing to production traffic.
+                            </p>
+                        </div>
+                        <div class="bg-surface-100 border border-white/5 rounded-2xl p-8">
+                            <h4 class="text-sm font-semibold text-white mb-5">Interconnection Process</h4>
+                            <div class="space-y-6">
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center flex-shrink-0 text-xs font-semibold text-brand-blue">1</div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium mb-1">Initial Contact</p>
+                                        <p class="text-xs text-gray-500">Share your company details, traffic profile, and target destinations.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center flex-shrink-0 text-xs font-semibold text-brand-blue">2</div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium mb-1">Technical Exchange</p>
+                                        <p class="text-xs text-gray-500">Exchange SIP IPs, codecs, signaling preferences, and rate decks.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center flex-shrink-0 text-xs font-semibold text-brand-blue">3</div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium mb-1">Testing Phase</p>
+                                        <p class="text-xs text-gray-500">Test calls to evaluate quality across key destinations.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="w-8 h-8 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center flex-shrink-0 text-xs font-semibold text-green-400">4</div>
+                                    <div>
+                                        <p class="text-sm text-white font-medium mb-1">Go Live</p>
+                                        <p class="text-xs text-gray-500">Move to production traffic with ongoing monitoring and support.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: DID Services (Coming Soon) -->
+                <div>
+                    <div class="bg-surface-100 border border-white/5 rounded-2xl p-8 md:p-12 relative overflow-hidden">
+                        <div class="absolute top-6 right-6">
+                            <span class="text-[10px] font-semibold tracking-widest uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-3 py-1.5 rounded-full">Coming Soon</span>
+                        </div>
+                        <div class="max-w-2xl">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                                    <i data-lucide="phone-forwarded" class="w-5 h-5 text-gray-500"></i>
+                                </div>
+                                <h2 class="text-2xl font-semibold tracking-tight text-gray-400">DID Number Services</h2>
+                            </div>
+                            <div class="h-px bg-white/5 w-12 mb-6"></div>
+                            <p class="text-gray-500 leading-relaxed mb-6">
+                                We are working on expanding our service portfolio to include DID (Direct Inward Dialing) numbers. This will provide virtual phone numbers across multiple countries for inbound and outbound voice services via SIP forwarding.
+                            </p>
+                            <p class="text-gray-500 leading-relaxed mb-8">
+                                If you have specific DID requirements or would like to be notified when this service launches, please reach out to our sales team.
+                            </p>
+                            <a href="#contact-page" data-nav="contact-page" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white font-medium px-6 py-3 rounded-lg transition-all text-sm">
+                                <i data-lucide="bell" class="w-4 h-4"></i>
+                                Notify Me on Launch
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== CONTACT PAGE ===================== -->
+    <div id="page-contact-page" class="page-section">
+        <section class="pt-28 pb-24 md:pt-36 md:pb-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <!-- Header -->
+                <div class="max-w-2xl mb-16">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-blue"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-brand-blue tracking-widest uppercase">Contact</span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6 leading-tight">
+                        Get in <span class="text-gradient-blue">Touch</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        Ready to interconnect, test routes, or discuss a potential partnership? Reach out and we'll respond promptly.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-5 gap-12">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="bg-surface-100 border border-white/5 rounded-2xl p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-4 h-4 text-brand-blue"></i>
+                                </div>
+                                <h3 class="text-sm font-semibold text-white">Email</h3>
+                            </div>
+                            <a href="mailto:sales.himan@gmail.com" class="text-sm text-gray-400 hover:text-brand-blue transition-colors">sales.himan@gmail.com</a>
+                            <p class="text-xs text-gray-600 mt-1">For sales, interconnection, and partnership inquiries</p>
+                        </div>
+
+                        <div class="bg-surface-100 border border-white/5 rounded-2xl p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                                    <i data-lucide="clock" class="w-4 h-4 text-brand-blue"></i>
+                                </div>
+                                <h3 class="text-sm font-semibold text-white">Availability</h3>
+                            </div>
+                            <p class="text-sm text-gray-400">24/7 — Our NOC team is always available for technical escalations.</p>
+                            <p class="text-xs text-gray-600 mt-1">Sales responses typically within a few hours during business days.</p>
+                        </div>
+
+                        <div class="bg-surface-100 border border-white/5 rounded-2xl p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-9 h-9 rounded-lg bg-brand-blue/10 flex items-center justify-center">
+                                    <i data-lucide="file-text" class="w-4 h-4 text-brand-blue"></i>
+                                </div>
+                                <h3 class="text-sm font-semibold text-white">What to Include</h3>
+                            </div>
+                            <ul class="space-y-2">
+                                <li class="flex items-start gap-2 text-xs text-gray-500">
+                                    <i data-lucide="check" class="w-3 h-3 text-brand-blue/50 mt-0.5 flex-shrink-0"></i>
+                                    Company name and website
+                                </li>
+                                <li class="flex items-start gap-2 text-xs text-gray-500">
+                                    <i data-lucide="check" class="w-3 h-3 text-brand-blue/50 mt-0.5 flex-shrink-0"></i>
+                                    Estimated monthly minutes
+                                </li>
+                                <li class="flex items-start gap-2 text-xs text-gray-500">
+                                    <i data-lucide="check" class="w-3 h-3 text-brand-blue/50 mt-0.5 flex-shrink-0"></i>
+                                    Target destinations
+                                </li>
+                                <li class="flex items-start gap-2 text-xs text-gray-500">
+                                    <i data-lucide="check" class="w-3 h-3 text-brand-blue/50 mt-0.5 flex-shrink-0"></i>
+                                    SIP signaling IP addresses
+                                </li>
+                                <li class="flex items-start gap-2 text-xs text-gray-500">
+                                    <i data-lucide="check" class="w-3 h-3 text-brand-blue/50 mt-0.5 flex-shrink-0"></i>
+                                    Preferred codec(s)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="lg:col-span-3">
+                        <form id="contact-form-page" class="bg-surface-100 border border-white/5 rounded-2xl p-6 md:p-8 space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Company Name <span class="text-red-400">*</span></label>
+                                    <input type="text" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="Your company">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Contact Name <span class="text-red-400">*</span></label>
+                                    <input type="text" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="Full name">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Email Address <span class="text-red-400">*</span></label>
+                                <input type="email" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="email@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Phone / SIP IP</label>
+                                <input type="text" class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors" placeholder="Optional — phone or signaling IP">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Inquiry Type <span class="text-red-400">*</span></label>
+                                <select required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors appearance-none">
+                                    <option value="" disabled selected>Select inquiry type</option>
+                                    <option value="interconnection">VoIP Interconnection</option>
+                                    <option value="routing">Wholesale Routing</option>
+                                    <option value="testing">Route Testing</option>
+                                    <option value="partnership">Partnership Inquiry</option>
+                                    <option value="did">DID Services Inquiry</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Message <span class="text-red-400">*</span></label>
+                                <textarea rows="5" required class="w-full bg-surface-200 border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-brand-blue/40 focus:ring-1 focus:ring-brand-blue/20 transition-colors resize-none" placeholder="Include your traffic volumes, target destinations, codec preferences, and any other relevant details..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-blue hover:bg-brand-blue-dark text-white font-medium py-3.5 rounded-lg transition-colors text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Send Inquiry
+                            </button>
+                            <p class="text-xs text-gray-600 text-center">We typically respond within a few hours during business days.</p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- DID Numbers Coming Soon -->
+                <div class="mt-24">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-brand-gold/10 flex items-center justify-center">
+                            <i data-lucide="phone-forwarded" class="w-4 h-4 text-brand-gold"></i>
+                        </div>
+                        <span class="text-xs font-semibold text-brand-gold tracking-widest uppercase">Coming Soon</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight mb-4">
+                        DID Numbers
+                    </h2>
+                    <p class="text-gray-400 max-w-2xl mb-8 leading-relaxed">
+                        We are preparing to launch virtual phone number services across multiple countries. Below is a preview of the destinations we plan to support. If you have specific requirements, let us know.
+                    </p>
+
+                    <div class="bg-surface-100 border border-white/5 rounded-2xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b border-white/5">
+                                        <th class="text-left text-xs font-semibold text-gray-400 px-6 py-4">Country</th>
+                                        <th class="text-left text-xs font-semibold text-gray-400 px-6 py-4">Type</th>
+                                        <th class="text-left text-xs font-semibold text-gray-400 px-6 py-4">Capabilities</th>
+                                        <th class="text-left text-xs font-semibold text-gray-400 px-6 py-4">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-white/5">
+                                        <td class="px-6 py-4 text-sm text-white">United States</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">Geographic / Toll-Free</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">SIP Forwarding</td>
+                                        <td class="px-6 py-4"><span class="text-[10px] font-semibold tracking-wider uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-2.5 py-1 rounded-full">Planned</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="px-6 py-4 text-sm text-white">United Kingdom</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">Geographic / National</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">SIP Forwarding</td>
+                                        <td class="px-6 py-4"><span class="text-[10px] font-semibold tracking-wider uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-2.5 py-1 rounded-full">Planned</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="px-6 py-4 text-sm text-white">Canada</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">Geographic / Toll-Free</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">SIP Forwarding</td>
+                                        <td class="px-6 py-4"><span class="text-[10px] font-semibold tracking-wider uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-2.5 py-1 rounded-full">Planned</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="px-6 py-4 text-sm text-white">Germany</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">Geographic / National</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">SIP Forwarding</td>
+                                        <td class="px-6 py-4"><span class="text-[10px] font-semibold tracking-wider uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-2.5 py-1 rounded-full">Planned</span></td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="px-6 py-4 text-sm text-white">Australia</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">Geographic</td>
+                                        <td class="px-6 py-4 text-sm text-gray-400">SIP Forwarding</td>
+                                        <td class="px-6 py-4"><span class="text-[10px] font-semibold tracking-wider uppercase bg-brand-gold/10 text-brand-gold border border-brand-gold/20 px-2.5 py-1 rounded-full">Planned</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-6 py-4 text-sm text-gray-500 italic" colspan="4">More destinations to be announced</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-center gap-4">
+                        <a href="#contact-section" class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white font-medium px-6 py-3 rounded-lg transition-all text-sm">
+                            <i data-lucide="bell" class="w-4 h-4"></i>
+                            Get Notified on Launch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="border-t border-white/5 bg-surface-50">
+        <div class="max-w-7xl mx-auto px-6 py-12 md:py-16">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-brand-blue/10 border border-brand-blue/20 flex items-center justify-center">
+                            <i data-lucide="radio" class="w-4.5 h-4.5 text-brand-blue"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold tracking-tight text-white leading-none">Hi Man Telecom</span>
+                            <span class="text-[10px] font-medium text-gray-500 tracking-widest uppercase leading-none mt-0.5">Inc</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 leading-relaxed max-w-sm mb-4">
+                        Wholesale VoIP carrier providing high-quality voice routing, global termination, and SIP interconnection services to telecom businesses worldwide.
+                    </p>
+                    <a href="mailto:sales.himan@gmail.com" class="text-sm text-gray-400 hover:text-brand-blue transition-colors">sales.himan@gmail.com</a>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-xs font-semibold text-gray-400 tracking-widest uppercase mb-4">Navigation</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" data-nav="home" class="text-sm text-gray-500 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#services" data-nav="services" class="text-sm text-gray-500 hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#services-page" data-nav="services-page" class="text-sm text-gray-500 hover:text-white transition-colors">Solutions</a></li>
+                        <li><a href="#contact-page" data-nav="contact-page" class="text-sm text-gray-500 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-xs font-semibold text-gray-400 tracking-widest uppercase mb-4">Services</h4>
+                    <ul class="space-y-3">
+                        <li><span class="text-sm text-gray-500">Wholesale VoIP Routing</span></li>
+                        <li><span class="text-sm text-gray-500">Global Voice Termination</span></li>
+                        <li><span class="text-sm text-gray-500">VoIP Interconnection</span></li>
+                        <li><span class="text-sm text-gray-600">DID Services <span class="text-[10px] text-brand-gold/60">(Coming Soon)</span></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-gray-600">&copy; 2025 Hi Man Telecom Inc. All rights reserved.</p>
+                <p class="text-xs text-gray-600">Wholesale VoIP Carrier — Voice Routing &amp; Interconnection</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ====== NAVIGATION / ROUTING ======
+        const pages = ['home', 'services-page', 'contact-page'];
+        const navbar = document.getElementById('navbar');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+
+            if (page === 'home' || page === 'services') {
+                document.getElementById('page-home').classList.add('active');
+                // If services, scroll to that section
+                if (page === 'services') {
+                    setTimeout(() => {
+                        const el = document.getElementById('services');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }, 50);
+                }
+            } else {
+                const target = document.getElementById('page-' + page);
+                if (target) target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Close mobile menu
+            mobileMenu.classList.add('hidden');
+
+            // Update URL hash
+            if (page === 'home') {
+                history.pushState(null, '', '#home');
+            } else if (page === 'services') {
+                history.pushState(null, '', '#home');
+            } else {
+                history.pushState(null, '', '#' + page);
+            }
+
+            // Update active nav
+            updateActiveNav(page === 'services' ? 'home' : page);
+        }
+
+        function updateActiveNav(page) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const navPage = link.getAttribute('data-nav');
+                if (navPage === page || (page === 'services' && navPage === 'home')) {
+                    link.classList.remove('text-gray-400');
+                    link.classList.add('text-white', 'bg-white/5');
+                } else {
+                    link.classList.add('text-gray-400');
+                    link.classList.remove('text-white', 'bg-white/5');
+                }
+            });
+        }
+
+        // Handle all nav clicks
+        document.querySelectorAll('[data-nav]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo(el.getAttribute('data-nav'));
+            });
+        });
+
+        // Handle hash on load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && pages.includes(hash)) {
+                navigateTo(hash);
+            } else {
+                updateActiveNav('home');
+            }
+        });
+
+        // Handle browser back/forward
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            if (pages.includes(hash)) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+        });
+
+        // ====== MOBILE MENU ======
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // ====== NAVBAR SCROLL EFFECT ======
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+
+            if (scrollY > 50) {
+                navbar.style.background = 'rgba(0,0,0,0.85)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = '1px solid transparent';
+            }
+
+            lastScroll = scrollY;
+        });
+
+        // ====== TOAST NOTIFICATION ======
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // ====== FORM HANDLING ======
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+
+            // Loading state
+            btn.innerHTML = '<svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                form.reset();
+                showToast('Your inquiry has been sent. We\'ll respond shortly.');
+                lucide.createIcons();
+            }, 1500);
+        }
+
+        document.getElementById('contact-form-home').addEventListener('submit', handleFormSubmit);
+        document.getElementById('contact-form-page').addEventListener('submit', handleFormSubmit);
+
+        // ====== SCROLL ANIMATIONS (Intersection Observer) ======
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections on home page for scroll animation
+        document.querySelectorAll('#page-home section:not(:first-child)').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+            observer.observe(section);
+        });
+
+        // Observe elements on other pages when they become visible
+        const pageObserver = new MutationObserver(() => {
+            document.querySelectorAll('.page-section.active section').forEach(section => {
+                if (section.style.opacity === '') {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(30px)';
+                    section.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+                    observer.observe(section);
+                }
+            });
+        });
+        pageObserver.observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true });
+    </script>
+</body>
+</html>
